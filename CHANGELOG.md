@@ -118,6 +118,8 @@ Please file a bug if you notice a violation of semantic versioning.
 - kettle-jem-template-20261222-001 - `.gitignore` now ignores `Gemfile.local.lock` unanchored at any depth so local-path Bundler lockfiles in standalone gems and monorepo subgems are not accidentally committed.
 - kettle-jem-template-20261223-001 - Ignore Combustion internal application test logs.
 
+- Fixed load failure (`undefined method "delegate"` and missing `ActiveSupport::Logger::SimpleFormatter`) when the library is loaded without ActiveSupport preloaded (e.g. minimal bundles such as the Duel perf harness); the library now requires its own dependencies (logger, activesupport-logger, active_support core extensions) explicitly.
+
 ### Security
 
 ## [3.0.0] - 2026-08-09

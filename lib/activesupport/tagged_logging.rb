@@ -1,5 +1,16 @@
 # frozen_string_literal: true
 
+# The gem's own dependencies must be required explicitly: minimal bundles
+# (e.g. the Duel perf harness) load this library without ActiveSupport
+# preloaded. activesupport-logger (a runtime dependency) is the extraction
+# that provides the logger stack (Logger, SimpleFormatter); its shim must load
+# before anything resolves Rails' active_support/logger. delegate and blank?
+# are standalone ActiveSupport core extensions.
+require "logger"
+require "activesupport-logger"
+require "active_support/core_ext/module/delegation"
+require "active_support/core_ext/object/blank"
+
 module ActiveSupport
   # = Active Support Tagged Logging
   #
